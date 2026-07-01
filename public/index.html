@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily expense and income tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Daily expense and income tracker</h1>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Balance</p>
+        <p id="stat-balance" class="stat-value">₹0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Total income</p>
+        <p id="stat-income" class="stat-value income">₹0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Total expense</p>
+        <p id="stat-expense" class="stat-value expense">₹0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Friends balance</p>
+        <p id="stat-friends" class="stat-value">₹0</p>
+      </div>
+    </div>
+
+    <div class="card form-card">
+      <h2>Add entry</h2>
+      <div class="form-grid">
+        <input type="date" id="tx-date" />
+        <select id="tx-kind">
+          <option value="expense" selected>Expense</option>
+          <option value="income">Income</option>
+        </select>
+        <select id="tx-category"></select>
+        <input type="text" id="tx-desc" placeholder="Description e.g. Lunch with team" />
+        <input type="number" id="tx-amount" placeholder="Amount" min="0" step="1" />
+        <button id="add-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="list-header">
+      <h2>Transactions</h2>
+      <a id="export-link" href="/api/export">Export to Excel</a>
+    </div>
+    <div id="tx-list"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
